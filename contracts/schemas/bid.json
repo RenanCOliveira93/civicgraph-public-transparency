@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "BidStatus": {
+      "enum": [
+        "open",
+        "awarded",
+        "cancelled",
+        "deserted"
+      ],
+      "title": "BidStatus",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a record came from. Every fact and relation in the graph carries one or more of these.",
+      "properties": {
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "record_locator": {
+          "description": "Position inside the raw payload, e.g. 'contratos.csv#row=12' or a JSON pointer",
+          "minLength": 1,
+          "title": "Record Locator",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_hash": {
+          "description": "sha256 hex digest of the raw payload",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_name": {
+          "title": "Source Name",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_name",
+        "source_url",
+        "retrieved_at",
+        "source_hash",
+        "license",
+        "record_locator"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://civicgraph.dev/contracts/bid.json",
+  "additionalProperties": false,
+  "properties": {
+    "agency_external_id": {
+      "title": "Agency External Id",
+      "type": "string"
+    },
+    "estimated_value": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Value"
+    },
+    "external_id": {
+      "description": "Identifier assigned by the source",
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "modality": {
+      "title": "Modality",
+      "type": "string"
+    },
+    "number": {
+      "title": "Number",
+      "type": "string"
+    },
+    "object_description": {
+      "title": "Object Description",
+      "type": "string"
+    },
+    "opened_at": {
+      "format": "date",
+      "title": "Opened At",
+      "type": "string"
+    },
+    "participant_cnpjs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Participant Cnpjs",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "status": {
+      "$ref": "#/$defs/BidStatus"
+    },
+    "winner_cnpj": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Winner Cnpj"
+    }
+  },
+  "required": [
+    "external_id",
+    "provenance",
+    "number",
+    "modality",
+    "object_description",
+    "agency_external_id",
+    "opened_at",
+    "status"
+  ],
+  "title": "BidRecord",
+  "type": "object",
+  "x-contract-version": "1.0",
+  "x-record-type": "bid"
+}

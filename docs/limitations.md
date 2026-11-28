@@ -9,3 +9,15 @@ introduced it and, when planned, the step expected to address it.
   11-digit CPFs (too many false positives with other numbers) or secrets in binary files. GitHub secret scanning
   should stay enabled on the remote.
 - Configuration has no hot reload; settings are read once per process.
+
+## Data contracts and synthetic data (step 1)
+- Synthetic data is cleaner than real portals: no encoding mojibake inside UTF-8 files, no missing columns, no
+  partial-month publications, no retroactive restatements of whole files. Real connectors will surface more errors.
+- Masked CPFs expose six digits; two different people can share a mask. Entity resolution treats a mask as strong
+  but not conclusive evidence.
+- Licenses of real sources were checked once (2026-11-28) from publisher pages; the Câmara dos Deputados terms
+  cover the portal in general, not the API specifically. Re-check before production.
+- Companies cannot donate to campaigns since 2015 (STF, ADI 4650); the `company` donor kind exists only for
+  historical data and is not generated.
+- Contract versions are enforced by a schema-diff test, not by a schema registry; consumers outside this
+  repository are not notified of changes.

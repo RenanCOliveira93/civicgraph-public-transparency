@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "PersonRef": {
+      "additionalProperties": false,
+      "description": "A person as named by a source. Never a full CPF.",
+      "properties": {
+        "cpf_digest": {
+          "anyOf": [
+            {
+              "description": "HMAC-SHA256 of a full CPF",
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpf Digest"
+        },
+        "cpf_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpf Masked"
+        },
+        "name": {
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PersonRef",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a record came from. Every fact and relation in the graph carries one or more of these.",
+      "properties": {
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "record_locator": {
+          "description": "Position inside the raw payload, e.g. 'contratos.csv#row=12' or a JSON pointer",
+          "minLength": 1,
+          "title": "Record Locator",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_hash": {
+          "description": "sha256 hex digest of the raw payload",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_name": {
+          "title": "Source Name",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_name",
+        "source_url",
+        "retrieved_at",
+        "source_hash",
+        "license",
+        "record_locator"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://civicgraph.dev/contracts/contract.json",
+  "additionalProperties": false,
+  "properties": {
+    "agency_external_id": {
+      "title": "Agency External Id",
+      "type": "string"
+    },
+    "bid_external_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bid External Id"
+    },
+    "external_id": {
+      "description": "Identifier assigned by the source",
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "number": {
+      "title": "Number",
+      "type": "string"
+    },
+    "object_description": {
+      "title": "Object Description",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "signatory": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PersonRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "signed_at": {
+      "format": "date",
+      "title": "Signed At",
+      "type": "string"
+    },
+    "supplier_cnpj": {
+      "title": "Supplier Cnpj",
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date",
+      "title": "Valid From",
+      "type": "string"
+    },
+    "valid_to": {
+      "format": "date",
+      "title": "Valid To",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "external_id",
+    "provenance",
+    "number",
+    "agency_external_id",
+    "supplier_cnpj",
+    "object_description",
+    "value",
+    "signed_at",
+    "valid_from",
+    "valid_to"
+  ],
+  "title": "ContractRecord",
+  "type": "object",
+  "x-contract-version": "1.0",
+  "x-record-type": "contract"
+}

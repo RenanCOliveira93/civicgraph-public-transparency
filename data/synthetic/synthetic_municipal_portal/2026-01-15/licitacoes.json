@@ -1,0 +1,346 @@
+[
+  {
+    "id": "LIC-2025-001",
+    "numero": "001/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Pavimentação asfáltica de vias do bairro Jardim Primavera",
+    "orgao": "SEMOB",
+    "data_abertura": "10/02/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "2.538.000,00",
+    "participantes": [
+      {
+        "cnpj": "92.563.314/0001-10",
+        "razao_social": "Construtora Horizonte Ltda"
+      },
+      {
+        "cnpj": "91.858.422/0001-58",
+        "razao_social": "PAVIMENTAR ENGENHARIA S.A."
+      },
+      {
+        "cnpj": "98.953.412/0001-40",
+        "razao_social": "Concretiza Materiais de Construção Ltda"
+      }
+    ],
+    "vencedor_cnpj": "92.563.314/0001-10"
+  },
+  {
+    "id": "LIC-2025-002",
+    "numero": "002/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Reforma da Praça Central e passeios públicos",
+    "orgao": "SEMOB",
+    "data_abertura": "05/03/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "842.400,00",
+    "participantes": [
+      {
+        "cnpj": "92.563.314/0001-10",
+        "razao_social": "Construtora Horizonte Ltda"
+      },
+      {
+        "cnpj": "91.858.422/0001-58",
+        "razao_social": "PAVIMENTAR ENGENHARIA S.A."
+      }
+    ],
+    "vencedor_cnpj": "91.858.422/0001-58"
+  },
+  {
+    "id": "LIC-2025-003",
+    "numero": "003/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Construção de ponte sobre o Córrego Fundo",
+    "orgao": "SEMOB",
+    "data_abertura": "22/04/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "1.771.200,00",
+    "participantes": [
+      {
+        "cnpj": "92.563.314/0001-10",
+        "razao_social": "Construtora Horizonte Ltda"
+      },
+      {
+        "cnpj": "98.953.412/0001-40",
+        "razao_social": "CONCRETIZA MATERIAIS DE CONSTRUCAO LTDA"
+      }
+    ],
+    "vencedor_cnpj": "92.563.314/0001-10"
+  },
+  {
+    "id": "LIC-2025-004",
+    "numero": "004/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Recapeamento da Avenida das Acácias",
+    "orgao": "SEMOB",
+    "data_abertura": "04/08/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "1.209.600,00",
+    "participantes": [
+      {
+        "cnpj": "91.858.422/0001-58",
+        "razao_social": "Pavimentar Engenharia S.A."
+      },
+      {
+        "cnpj": "92.563.314/0001-10",
+        "razao_social": "CONSTRUTORA HORIZONTE LTDA"
+      },
+      {
+        "cnpj": "98.953.412/0001-40",
+        "razao_social": "Concretiza Materiais de Construção Ltda"
+      }
+    ],
+    "vencedor_cnpj": "91.858.422/0001-58"
+  },
+  {
+    "id": "LIC-2025-005",
+    "numero": "005/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Fornecimento de medicamentos da farmácia básica",
+    "orgao": "SEMSA",
+    "data_abertura": "20/01/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "3.456.000,00",
+    "participantes": [
+      {
+        "cnpj": "99.216.544/0001-52",
+        "razao_social": "MedSul Distribuidora de Medicamentos Ltda"
+      },
+      {
+        "cnpj": "90.375.779/0001-12",
+        "razao_social": "VITALIS PRODUTOS HOSPITALARES LTDA"
+      },
+      {
+        "cnpj": "90.565.581/0001-00",
+        "razao_social": "Clinimed Equipamentos Eireli"
+      }
+    ],
+    "vencedor_cnpj": "99.216.544/0001-52"
+  },
+  {
+    "id": "LIC-2025-006",
+    "numero": "006/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Fornecimento de insumos hospitalares",
+    "orgao": "SEMSA",
+    "data_abertura": "12/05/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "1.566.000,00",
+    "participantes": [
+      {
+        "cnpj": "99.216.544/0001-52",
+        "razao_social": "MedSul Distribuidora de Medicamentos Ltda"
+      },
+      {
+        "cnpj": "90.375.779/0001-12",
+        "razao_social": "VITALIS PRODUTOS HOSPITALARES LTDA"
+      }
+    ],
+    "vencedor_cnpj": "99.216.544/0001-52"
+  },
+  {
+    "id": "LIC-2025-007",
+    "numero": "007/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Material de curativo e EPIs",
+    "orgao": "SEMSA",
+    "data_abertura": "02/06/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "226.800,00",
+    "participantes": [
+      {
+        "cnpj": "90.375.779/0001-12",
+        "razao_social": "Vitalis Produtos Hospitalares Ltda"
+      },
+      {
+        "cnpj": "90.565.581/0001-00",
+        "razao_social": "CLINIMED EQUIPAMENTOS EIRELI"
+      },
+      {
+        "cnpj": "99.216.544/0001-52",
+        "razao_social": "MedSul Distribuidora de Medicamentos Ltda"
+      }
+    ],
+    "vencedor_cnpj": "90.375.779/0001-12"
+  },
+  {
+    "id": "LIC-2025-008",
+    "numero": "008/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Manutenção de equipamentos de diagnóstico",
+    "orgao": "SEMSA",
+    "data_abertura": "07/07/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "172.800,00",
+    "participantes": [
+      {
+        "cnpj": "90.565.581/0001-00",
+        "razao_social": "Clinimed Equipamentos Eireli"
+      },
+      {
+        "cnpj": "90.375.779/0001-12",
+        "razao_social": "VITALIS PRODUTOS HOSPITALARES LTDA"
+      }
+    ],
+    "vencedor_cnpj": "90.565.581/0001-00"
+  },
+  {
+    "id": "LIC-2025-009",
+    "numero": "009/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Aquisição de livros didáticos complementares",
+    "orgao": "SEMED",
+    "data_abertura": "28/01/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "453.600,00",
+    "participantes": [
+      {
+        "cnpj": "91.208.731/0001-82",
+        "razao_social": "Editora Saber Escolar Ltda"
+      },
+      {
+        "cnpj": "98.439.533/0001-79",
+        "razao_social": "PAPELARIA CENTRAL DO VALE LTDA"
+      }
+    ],
+    "vencedor_cnpj": "91.208.731/0001-82"
+  },
+  {
+    "id": "LIC-2025-010",
+    "numero": "010/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Alimentação escolar",
+    "orgao": "SEMED",
+    "data_abertura": "03/02/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "2.138.400,00",
+    "participantes": [
+      {
+        "cnpj": "94.458.053/0001-02",
+        "razao_social": "Nutribem Alimentação Coletiva Ltda"
+      },
+      {
+        "cnpj": "95.932.370/0001-73",
+        "razao_social": "ALFA SERVICOS GERAIS LTDA"
+      }
+    ],
+    "vencedor_cnpj": "94.458.053/0001-02"
+  },
+  {
+    "id": "LIC-2025-011",
+    "numero": "011/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Transporte escolar rural",
+    "orgao": "SEMED",
+    "data_abertura": "03/02/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "928.800,00",
+    "participantes": [
+      {
+        "cnpj": "91.781.475/0001-18",
+        "razao_social": "Transvia Transporte Escolar Ltda"
+      },
+      {
+        "cnpj": "95.932.370/0001-73",
+        "razao_social": "ALFA SERVICOS GERAIS LTDA"
+      }
+    ],
+    "vencedor_cnpj": "91.781.475/0001-18"
+  },
+  {
+    "id": "LIC-2025-012",
+    "numero": "012/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Serviços de limpeza e conservação predial",
+    "orgao": "SEMAD",
+    "data_abertura": "17/03/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "583.200,00",
+    "participantes": [
+      {
+        "cnpj": "95.932.370/0001-73",
+        "razao_social": "Alfa Serviços Gerais Ltda"
+      }
+    ],
+    "vencedor_cnpj": "95.932.370/0001-73"
+  },
+  {
+    "id": "LIC-2025-013",
+    "numero": "013/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Hospedagem em nuvem e suporte de sistemas",
+    "orgao": "SEMAD",
+    "data_abertura": "01/04/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "421.200,00",
+    "participantes": [
+      {
+        "cnpj": "90.644.298/0001-65",
+        "razao_social": "Nuvem Municipal Tecnologia Ltda"
+      }
+    ],
+    "vencedor_cnpj": "90.644.298/0001-65"
+  },
+  {
+    "id": "LIC-2025-014",
+    "numero": "014/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Fornecimento de bombas submersas",
+    "orgao": "SAAE",
+    "data_abertura": "19/05/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "334.800,00",
+    "participantes": [
+      {
+        "cnpj": "98.643.512/0001-70",
+        "razao_social": "Hidrotec Bombas e Tubos Ltda"
+      },
+      {
+        "cnpj": "97.886.184/0001-70",
+        "razao_social": "AGUA VIVA SANEAMENTO LTDA"
+      }
+    ],
+    "vencedor_cnpj": "98.643.512/0001-70"
+  },
+  {
+    "id": "LIC-2025-015",
+    "numero": "015/2025",
+    "modalidade": "Pregão Eletrônico",
+    "objeto": "Operação de estação de tratamento",
+    "orgao": "SAAE",
+    "data_abertura": "23/06/2025",
+    "situacao": "Homologada",
+    "valor_estimado": "1.350.000,00",
+    "participantes": [
+      {
+        "cnpj": "97.886.184/0001-70",
+        "razao_social": "Água Viva Saneamento Ltda"
+      },
+      {
+        "cnpj": "98.643.512/0001-70",
+        "razao_social": "HIDROTEC BOMBAS E TUBOS LTDA"
+      }
+    ],
+    "vencedor_cnpj": "97.886.184/0001-70"
+  },
+  {
+    "id": "LIC-2025-016",
+    "numero": "016/2025",
+    "modalidade": "Concorrência",
+    "objeto": "Drenagem pluvial do bairro Vila Nova",
+    "orgao": "SEMOB",
+    "data_abertura": "15/09/2025",
+    "situacao": "Cancelada",
+    "valor_estimado": "900.000,00",
+    "participantes": [
+      {
+        "cnpj": "92.563.314/0001-10",
+        "razao_social": "Construtora Horizonte Ltda"
+      },
+      {
+        "cnpj": "91.858.422/0001-58",
+        "razao_social": "PAVIMENTAR ENGENHARIA S.A."
+      }
+    ],
+    "vencedor_cnpj": null
+  }
+]

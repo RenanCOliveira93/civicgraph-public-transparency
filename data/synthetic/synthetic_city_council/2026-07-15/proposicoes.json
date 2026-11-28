@@ -1,0 +1,139 @@
+[
+  {
+    "id": "PROP-2025-001",
+    "numero": "001/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Institui o programa municipal de manutenção de vias públicas",
+    "data_apresentacao": "2025-02-03",
+    "autores": [
+      "Marcos Teles Aguiar"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-002",
+    "numero": "002/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Autoriza crédito suplementar para obras de pavimentação",
+    "data_apresentacao": "2025-03-10",
+    "autores": [
+      "Marcos Teles Aguiar"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-003",
+    "numero": "003/2025",
+    "tipo": "Indicação",
+    "ementa": "Indica a construção de ponte sobre o Córrego Fundo",
+    "data_apresentacao": "2025-04-14",
+    "autores": [
+      "Gabriela Junqueira Drummond",
+      "Carla Albuquerque Lacerda"
+    ],
+    "situacao": "Encaminhado"
+  },
+  {
+    "id": "PROP-2025-004",
+    "numero": "004/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Dispõe sobre a transparência de filas na saúde municipal",
+    "data_apresentacao": "2025-05-19",
+    "autores": [
+      "Mariana Quintela Ourique"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-005",
+    "numero": "005/2025",
+    "tipo": "Requerimento",
+    "ementa": "Requer informações sobre contratos de alimentação escolar",
+    "data_apresentacao": "2025-06-23",
+    "autores": [
+      "Daniel Bittencourt Igarashi",
+      "Vítor Rezende Bittencourt"
+    ],
+    "situacao": "Encaminhado"
+  },
+  {
+    "id": "PROP-2025-006",
+    "numero": "006/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Cria o conselho municipal de saneamento",
+    "data_apresentacao": "2025-07-28",
+    "autores": [
+      "Gabriela Junqueira Drummond",
+      "Marcos Teles Aguiar"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-007",
+    "numero": "007/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Denomina a Praça Central como Praça das Acácias",
+    "data_apresentacao": "2025-09-01",
+    "autores": [
+      "Vítor Rezende Bittencourt"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-008",
+    "numero": "008/2025",
+    "tipo": "Indicação",
+    "ementa": "Indica a ampliação do transporte escolar rural",
+    "data_apresentacao": "2025-10-06",
+    "autores": [
+      "Marcos Teles Aguiar",
+      "Daniel Bittencourt Igarashi"
+    ],
+    "situacao": "Encaminhado"
+  },
+  {
+    "id": "PROP-2025-009",
+    "numero": "009/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Institui a semana municipal de dados abertos",
+    "data_apresentacao": "2025-11-10",
+    "autores": [
+      "Vítor Rezende Bittencourt"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2025-010",
+    "numero": "010/2025",
+    "tipo": "Projeto de Lei",
+    "ementa": "Autoriza convênio para reforma de unidades básicas de saúde",
+    "data_apresentacao": "2025-12-15",
+    "autores": [
+      "Tatiane Cardoso Vasconcelos"
+    ],
+    "situacao": "Aprovado"
+  },
+  {
+    "id": "PROP-2026-011",
+    "numero": "011/2026",
+    "tipo": "Requerimento",
+    "ementa": "Requer relatório de execução de obras de drenagem",
+    "data_apresentacao": "2026-01-19",
+    "autores": [
+      "Mariana Quintela Ourique"
+    ],
+    "situacao": "Encaminhado"
+  },
+  {
+    "id": "PROP-2026-012",
+    "numero": "012/2026",
+    "tipo": "Projeto de Lei",
+    "ementa": "Altera o código de posturas do município",
+    "data_apresentacao": "2026-02-23",
+    "autores": [
+      "Carla Albuquerque Lacerda",
+      "Daniel Bittencourt Igarashi"
+    ],
+    "situacao": "Aprovado"
+  }
+]

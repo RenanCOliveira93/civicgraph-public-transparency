@@ -1,0 +1,51 @@
+[
+  {
+    "codigo": "PREF",
+    "nome": "Prefeitura Municipal de Nova Aurélia",
+    "tipo": "executive",
+    "orgao_superior": null,
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "SEMOB",
+    "nome": "Secretaria Municipal de Obras e Infraestrutura",
+    "tipo": "secretariat",
+    "orgao_superior": "PREF",
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "SEMSA",
+    "nome": "Secretaria Municipal de Saúde",
+    "tipo": "secretariat",
+    "orgao_superior": "PREF",
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "SEMED",
+    "nome": "Secretaria Municipal de Educação",
+    "tipo": "secretariat",
+    "orgao_superior": "PREF",
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "SEMAD",
+    "nome": "Secretaria Municipal de Administração",
+    "tipo": "secretariat",
+    "orgao_superior": "PREF",
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "SAAE",
+    "nome": "Serviço Autônomo de Água e Esgoto de Nova Aurélia",
+    "tipo": "autarchy",
+    "orgao_superior": "PREF",
+    "municipio_ibge": "9900001"
+  },
+  {
+    "codigo": "CAMARA",
+    "nome": "Câmara Municipal de Nova Aurélia",
+    "tipo": "legislative",
+    "orgao_superior": null,
+    "municipio_ibge": "9900001"
+  }
+]

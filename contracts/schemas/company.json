@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "CompanyPartner": {
+      "additionalProperties": false,
+      "description": "Quadro de sócios e administradores (QSA) entry.",
+      "properties": {
+        "company_cnpj": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company Cnpj"
+        },
+        "person": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PersonRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Since"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "CompanyPartner",
+      "type": "object"
+    },
+    "PersonRef": {
+      "additionalProperties": false,
+      "description": "A person as named by a source. Never a full CPF.",
+      "properties": {
+        "cpf_digest": {
+          "anyOf": [
+            {
+              "description": "HMAC-SHA256 of a full CPF",
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpf Digest"
+        },
+        "cpf_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpf Masked"
+        },
+        "name": {
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PersonRef",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a record came from. Every fact and relation in the graph carries one or more of these.",
+      "properties": {
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "record_locator": {
+          "description": "Position inside the raw payload, e.g. 'contratos.csv#row=12' or a JSON pointer",
+          "minLength": 1,
+          "title": "Record Locator",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_hash": {
+          "description": "sha256 hex digest of the raw payload",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_name": {
+          "title": "Source Name",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_name",
+        "source_url",
+        "retrieved_at",
+        "source_hash",
+        "license",
+        "record_locator"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://civicgraph.dev/contracts/company.json",
+  "additionalProperties": false,
+  "properties": {
+    "cnpj": {
+      "title": "Cnpj",
+      "type": "string"
+    },
+    "external_id": {
+      "description": "Identifier assigned by the source",
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "legal_name": {
+      "title": "Legal Name",
+      "type": "string"
+    },
+    "municipality_code": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{7}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Municipality Code"
+    },
+    "opened_at": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Opened At"
+    },
+    "partners": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CompanyPartner"
+      },
+      "title": "Partners",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "trade_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trade Name"
+    }
+  },
+  "required": [
+    "external_id",
+    "provenance",
+    "cnpj",
+    "legal_name"
+  ],
+  "title": "CompanyRecord",
+  "type": "object",
+  "x-contract-version": "1.0",
+  "x-record-type": "company"
+}

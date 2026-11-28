@@ -1,0 +1,17 @@
+id;numero;orgao;fornecedor_cnpj;fornecedor_nome;objeto;valor;data_assinatura;vigencia_inicio;vigencia_fim;licitacao_id;signatario
+CT-2025-001;001/2025;SEMOB;92563314000110;Construtora Horizonte Ltda;Pavimentação asfáltica de vias do bairro Jardim Primavera;2.350.000,00;10/03/2025;11/03/2025;05/03/2026;LIC-2025-001;Débora Rezende Zanetti
+CT-2025-002;002/2025;SEMOB;91.858.422/0001-58;PAVIMENTAR ENGENHARIA S.A.;Reforma da Praça Central e passeios públicos;975.000,00;01/04/2025;02/04/2025;27/11/2025;LIC-2025-002;Débora Rezende Zanetti
+CT-2025-003;003/2025;SEMOB;92.563.314/0002-00;Construtora Horizonte Ltda;Construção de ponte sobre o Córrego Fundo;1.640.000,00;18/05/2025;19/05/2025;12/07/2026;LIC-2025-003;Débora Rezende Zanetti
+CT-2025-004;004/2025;SEMOB;91858422000158;PAVIMENTAR ENGENHARIA S.A.;Recapeamento da Avenida das Acácias;1.120.000,00;08/09/2025;09/09/2025;05/07/2026;LIC-2025-004;Débora Rezende Zanetti
+CT-2025-005;005/2025;SEMSA;99.216.544/0001-52;MedSul Distribuidora de Medicamentos Ltda;Fornecimento de medicamentos da farmácia básica;3.200.000,00;15/02/2025;16/02/2025;10/02/2026;LIC-2025-005;Hugo Fonseca Lacerda
+CT-2025-006;006/2025;SEMSA;99.216.544/0001-52;MEDSUL DISTRIBUIDORA DE MEDICAMENTOS LTDA;Fornecimento de insumos hospitalares;1.450.000,00;02/06/2025;03/06/2025;28/05/2026;LIC-2025-006;Hugo Fonseca Lacerda
+CT-2025-007;007/2025;SEMSA;90375779000112;Vitalis Produtos Hospitalares Ltda;Material de curativo e EPIs;210.000,00;04/07/2025;05/07/2025;29/06/2026;LIC-2025-007;Gustavo Junqueira Toledo
+CT-2025-008;008/2025;SEMSA;90.565.581/0001-00;CLINIMED EQUIPAMENTOS EIRELI;Manutenção de equipamentos de diagnóstico;160.000,00;10/08/2025;11/08/2025;05/08/2026;LIC-2025-008;Gustavo Junqueira Toledo
+CT-2025-009;009/2025;SEMED;91.208.731/0001-82;Editora Saber Escolar Ltda;Aquisição de livros didáticos complementares;420.000,00;17/02/2025;18/02/2025;16/08/2025;LIC-2025-009;Ana Albuquerque Uchoa
+CT-2025-010;010/2025;SEMED;94458053000102;NUTRIBEM ALIMENTACAO COLETIVA LTDA;Alimentação escolar;1.980.000,00;26/02/2025;27/02/2025;21/02/2026;LIC-2025-010;Ana Albuquerque Uchoa
+CT-2025-011;011/2025;SEMED;91.781.475/0001-18;Transvia Transporte Escolar Ltda;Transporte escolar rural;860.000,00;08/03/2025;09/03/2025;03/03/2026;LIC-2025-011;Ana Albuquerque Uchoa
+CT-2025-012;012/2025;SEMAD;95.932.370/0001-73;ALFA SERVICOS GERAIS LTDA;Serviços de limpeza e conservação predial;540.000,00;21/04/2025;22/04/2025;16/04/2026;LIC-2025-012;Fábio Bittencourt Igarashi
+CT-2025-013;013/2025;SEMAD;90644298000165;Nuvem Municipal Tecnologia Ltda;Hospedagem em nuvem e suporte de sistemas;390.000,00;05/05/2025;06/05/2025;25/04/2027;LIC-2025-013;Fábio Bittencourt Igarashi
+CT-2025-014;014/2025;SAAE;98.643.512/0001-70;HIDROTEC BOMBAS E TUBOS LTDA;Fornecimento de bombas submersas;310.000,00;25/06/2025;26/06/2025;22/12/2025;LIC-2025-014;Yara Fonseca Damasceno
+CT-2025-015;015/2025;SAAE;97.886.184/0001-70;Água Viva Saneamento Ltda;Operação de estação de tratamento;1.250.000,00;29/07/2025;30/07/2025;19/07/2027;LIC-2025-015;Yara Fonseca Damasceno
+CT-2025-016;016/2025;SEMAD;98439533000179;PAPELARIA CENTRAL DO VALE LTDA;Material de expediente (dispensa);48.000,00;14/02/2025;15/02/2025;13/08/2025;;Fábio Bittencourt Igarashi

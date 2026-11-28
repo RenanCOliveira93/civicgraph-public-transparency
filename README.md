@@ -14,6 +14,8 @@ make check          # lint, type check, unit tests, secret scan
 uv run civicgraph config show
 ```
 
+Data: [docs/data-catalog.md](docs/data-catalog.md) · Synthetic demo: [data/synthetic/README.md](data/synthetic/README.md)
+
 Configuration: [docs/configuration.md](docs/configuration.md) · Known limitations: [docs/limitations.md](docs/limitations.md)
 
 ## License

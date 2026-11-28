@@ -1,0 +1,380 @@
+[
+  {
+    "id": "VOT-PROP-2025-001-councillor_0",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_1",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_2",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_3",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_4",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_5",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_6",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "ausente"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_7",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-001-councillor_8",
+    "proposicao_id": "PROP-2025-001",
+    "data_sessao": "2025-02-24",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_0",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_1",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_2",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_3",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_4",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_5",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_6",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_7",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "abstencao"
+  },
+  {
+    "id": "VOT-PROP-2025-002-councillor_8",
+    "proposicao_id": "PROP-2025-002",
+    "data_sessao": "2025-03-31",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "abstencao"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_0",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "ausente"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_1",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "ausente"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_2",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_3",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_4",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_5",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_6",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_7",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-004-councillor_8",
+    "proposicao_id": "PROP-2025-004",
+    "data_sessao": "2025-06-09",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_0",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_1",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_2",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "abstencao"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_3",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_4",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_5",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_6",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "abstencao"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_7",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "ausente"
+  },
+  {
+    "id": "VOT-PROP-2025-006-councillor_8",
+    "proposicao_id": "PROP-2025-006",
+    "data_sessao": "2025-08-18",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_0",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_1",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_2",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_3",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_4",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "ausente"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_5",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_6",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_7",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-007-councillor_8",
+    "proposicao_id": "PROP-2025-007",
+    "data_sessao": "2025-09-22",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "nao"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_0",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Marcos Teles Aguiar",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_1",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Daniel Bittencourt Igarashi",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_2",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Vítor Rezende Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_3",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Elias Fonseca Bittencourt",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_4",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Carla Albuquerque Lacerda",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_5",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Nelson Toledo Quintela",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_6",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Mariana Quintela Ourique",
+    "voto": "abstencao"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_7",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Tatiane Cardoso Vasconcelos",
+    "voto": "sim"
+  },
+  {
+    "id": "VOT-PROP-2025-009-councillor_8",
+    "proposicao_id": "PROP-2025-009",
+    "data_sessao": "2025-12-01",
+    "vereador": "Gabriela Junqueira Drummond",
+    "voto": "sim"
+  }
+]

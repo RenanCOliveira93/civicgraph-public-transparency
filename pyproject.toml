@@ -38,16 +38,17 @@ markers = [
 ]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py312"
 src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "N", "PL"]
-ignore = ["S101", "B008", "RUF001", "RUF002", "RUF003", "PLR0913", "PLR2004"]
+ignore = ["S101", "B008", "RUF001", "RUF002", "RUF003", "PLR0913", "PLR0917", "PLR2004"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "PLR", "N802"]
+"src/civicgraph/synthetic/generator.py" = ["PLR0912", "PLR0915"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "ExpenseStage": {
+      "enum": [
+        "empenho",
+        "liquidacao",
+        "pagamento"
+      ],
+      "title": "ExpenseStage",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a record came from. Every fact and relation in the graph carries one or more of these.",
+      "properties": {
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "record_locator": {
+          "description": "Position inside the raw payload, e.g. 'contratos.csv#row=12' or a JSON pointer",
+          "minLength": 1,
+          "title": "Record Locator",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_hash": {
+          "description": "sha256 hex digest of the raw payload",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_name": {
+          "title": "Source Name",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_name",
+        "source_url",
+        "retrieved_at",
+        "source_hash",
+        "license",
+        "record_locator"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://civicgraph.dev/contracts/expense.json",
+  "additionalProperties": false,
+  "properties": {
+    "agency_external_id": {
+      "title": "Agency External Id",
+      "type": "string"
+    },
+    "amount": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Amount"
+    },
+    "commitment_external_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Empenho this liquidation/payment settles",
+      "title": "Commitment External Id"
+    },
+    "contract_external_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contract External Id"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "external_id": {
+      "description": "Identifier assigned by the source",
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "stage": {
+      "$ref": "#/$defs/ExpenseStage"
+    },
+    "supplier_cnpj": {
+      "title": "Supplier Cnpj",
+      "type": "string"
+    }
+  },
+  "required": [
+    "external_id",
+    "provenance",
+    "stage",
+    "agency_external_id",
+    "supplier_cnpj",
+    "amount",
+    "occurred_at",
+    "description"
+  ],
+  "title": "ExpenseRecord",
+  "type": "object",
+  "x-contract-version": "1.0",
+  "x-record-type": "expense"
+}
