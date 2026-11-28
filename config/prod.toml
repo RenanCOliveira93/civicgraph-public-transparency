@@ -10,3 +10,9 @@ synthetic_dir = "/var/lib/civicgraph/synthetic"
 
 [connectors]
 synthetic_enabled = false
+
+[graph]
+backend = "neo4j"
+
+[graph.neo4j]
+uri = "bolt://neo4j:7687"

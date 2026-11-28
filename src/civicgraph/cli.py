@@ -26,6 +26,8 @@ from civicgraph.entity_resolution.service import EntityResolutionService
 from civicgraph.evaluation.er_metrics import evaluate, load_truth
 from civicgraph.flows.factory import build_connector, build_parser, build_raw_store, build_sessions, enabled_sources
 from civicgraph.flows.ingestion import IngestionService
+from civicgraph.graph.queries import TEMPLATES
+from civicgraph.graph.service import build_graph_data, open_graph_store, write_graph
 from civicgraph.observability.logging import configure_logging
 from civicgraph.synthetic.generator import SEED, generate
 
@@ -44,6 +46,8 @@ flows_app = typer.Typer(no_args_is_help=True, help="Prefect flows.")
 app.add_typer(flows_app, name="flows")
 er_app = typer.Typer(no_args_is_help=True, help="Entity resolution.")
 app.add_typer(er_app, name="er")
+graph_app = typer.Typer(no_args_is_help=True, help="Temporal graph (build and whitelisted queries).")
+app.add_typer(graph_app, name="graph")
 
 
 @app.command()
@@ -243,3 +247,50 @@ def er_explain(entity_id: str) -> None:
 
 if __name__ == "__main__":
     app()
+
+
+@graph_app.command("build")
+def graph_build(
+    dry_run: bool = typer.Option(False, "--dry-run", help="Build in memory and print the summary only"),
+) -> None:
+    """Build the graph from the catalog and the latest entity resolution; write it to Neo4j if configured."""
+    settings = get_settings()
+    sessions = build_sessions(settings)
+    if dry_run or settings.graph.backend == "memory":
+        data = build_graph_data(sessions)
+        typer.echo(json.dumps({"backend": "memory", **data.summary()}, indent=2))
+        return
+    typer.echo(json.dumps({"backend": "neo4j", **write_graph(settings, sessions)}, indent=2, default=str))
+
+
+@graph_app.command("templates")
+def graph_templates() -> None:
+    """List the whitelisted query templates and their parameters."""
+    for name, (model, description) in TEMPLATES.items():
+        params = ", ".join(f"{k}{'' if f.is_required() else '?'}" for k, f in model.model_fields.items())
+        typer.echo(f"{name}({params})\n    {description}")
+
+
+@graph_app.command("query")
+def graph_query(
+    template: str = typer.Argument(..., help="Template name (see `civicgraph graph templates`)"),
+    param: list[str] = typer.Option([], "--param", "-p", help="key=value; repeat for several"),
+    paths: bool = typer.Option(False, "--paths", help="Include graph paths with evidence ids"),
+) -> None:
+    """Run one whitelisted template against the configured backend."""
+    if template not in TEMPLATES:
+        raise typer.BadParameter(f"unknown template; allowed: {', '.join(TEMPLATES)}")
+    params: dict[str, object] = {}
+    for item in param:
+        key, sep, value = item.partition("=")
+        if not sep:
+            raise typer.BadParameter(f"expected key=value, got {item!r}")
+        params[key] = value.split(",") if key == "labels" else value
+    settings = get_settings()
+    store = open_graph_store(settings, build_sessions(settings))
+    result = store.run(template, params)
+    payload = result.model_dump(mode="json", exclude=set() if paths else {"paths"})
+    typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+    close = getattr(store, "close", None)
+    if close is not None:
+        close()

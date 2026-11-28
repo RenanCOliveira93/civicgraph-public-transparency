@@ -68,3 +68,20 @@ class Pipeline:
         with self.sessions() as session:
             rows = session.scalars(select(RecordVersion).where(RecordVersion.source_id == source_id)).all()
         return {(r.record_type, r.external_id, r.version, r.record_hash, r.is_current, r.withdrawn) for r in rows}
+
+
+SYNTHETIC_SOURCES = (
+    "synthetic_company_registry",
+    "synthetic_electoral",
+    "synthetic_municipal_portal",
+    "synthetic_city_council",
+)
+
+
+def load_all_synthetic(pipeline: Pipeline) -> Pipeline:
+    """Publish every committed snapshot of every synthetic source and ingest them in order."""
+    for source in SYNTHETIC_SOURCES:
+        for snapshot in sorted(p.name for p in (SYNTHETIC / source).iterdir()):
+            publish_snapshot(pipeline.settings, source, snapshot)
+        assert pipeline.run(source).status == "succeeded"
+    return pipeline

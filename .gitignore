@@ -21,6 +21,7 @@ deploy/secrets/*
 
 # Generated data (synthetic seed files under data/synthetic ARE committed)
 data/raw/
+data/*.sqlite
 data/cache/
 data/real/
 reports/*.tmp

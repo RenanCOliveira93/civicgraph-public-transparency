@@ -16,7 +16,12 @@ make demo-ingest    # ingest the synthetic sources into a local SQLite catalog
 uv run civicgraph ingest status
 uv run civicgraph er run            # resolve people/companies with explainable rules
 uv run civicgraph er evaluate       # pairwise precision/recall vs. synthetic ground truth
-make test-integration  # same scenario on PostgreSQL (needs Docker or Podman)
+uv run civicgraph graph build --dry-run   # build the temporal graph in memory, print its shape
+uv run civicgraph graph templates         # the nine whitelisted question shapes
+uv run civicgraph graph query supplier_links_to_donors --paths
+make up && CIVICGRAPH_GRAPH__BACKEND=neo4j CIVICGRAPH_GRAPH__NEO4J__PASSWORD_FILE=deploy/secrets/neo4j_password \
+  uv run civicgraph graph build           # same graph in Neo4j (http://localhost:7474)
+make test-integration  # PostgreSQL ingestion + Neo4j/memory parity (needs Docker or Podman)
 ```
 
 Data: [docs/data-catalog.md](docs/data-catalog.md) · Synthetic demo: [data/synthetic/README.md](data/synthetic/README.md)

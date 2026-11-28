@@ -80,8 +80,20 @@ Inspect the effective values (secrets redacted) with `uv run civicgraph config s
 | `name_similarity_threshold` / `..._NAME_SIMILARITY_THRESHOLD` | `0.90` | Token-sort similarity two names sharing a masked CPF need to be considered the same person; below it the pair becomes a cannot-link (mask collision). |
 | `company_name_warning_threshold` / `..._COMPANY_NAME_WARNING_THRESHOLD` | `0.60` | A CNPJ match whose printed name is less similar than this to the registry name gets a `warning` in its evidence. |
 
+## `[graph]` (see ADR-0009)
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `backend` / `CIVICGRAPH_GRAPH__BACKEND` | `memory` (`neo4j` in staging/prod, enforced) | `memory` rebuilds the graph from the catalog in each process (demo, CI); `neo4j` reads the graph written by `civicgraph graph build`. |
+| `write_batch_size` / `CIVICGRAPH_GRAPH__WRITE_BATCH_SIZE` | `1000` | Rows per `UNWIND` batch when writing to Neo4j. Larger batches are faster but hold bigger transactions. |
+| `neo4j.uri` / `CIVICGRAPH_GRAPH__NEO4J__URI` | `bolt://localhost:7687` (`bolt://neo4j:7687` in staging/prod) | Bolt URI. Use `neo4j://` for a cluster with routing. |
+| `neo4j.user` / `CIVICGRAPH_GRAPH__NEO4J__USER` | `neo4j` | Database user. |
+| `neo4j.password` / `CIVICGRAPH_GRAPH__NEO4J__PASSWORD` or `..._PASSWORD_FILE` | `dev-only-…` (rejected in staging/prod) | **Secret.** Locally `make secrets` writes `deploy/secrets/neo4j_password` and the matching `neo4j_auth` used by the container (`NEO4J_AUTH_FILE`). |
+| `neo4j.database` / `CIVICGRAPH_GRAPH__NEO4J__DATABASE` | `neo4j` | Database name (Community edition has only `neo4j`). |
+
 ## Test-only
 
 | Variable | Description |
 |----------|-------------|
 | `PYTEST_POSTGRES_URL` | PostgreSQL URL for `pytest -m integration`; set by `make test-integration`. Outside the `CIVICGRAPH_` prefix on purpose. |
+| `PYTEST_NEO4J_URI` / `PYTEST_NEO4J_PASSWORD` | Disposable Neo4j for the parity test (`bolt://127.0.0.1:57687`, `test-only-password`); set by `make test-integration`. |

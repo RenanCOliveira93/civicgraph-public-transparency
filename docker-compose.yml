@@ -6,6 +6,8 @@ name: civicgraph
 secrets:
   postgres_password:
     file: deploy/secrets/postgres_password
+  neo4j_auth:  # "neo4j/<password>", derived from deploy/secrets/neo4j_password by `make secrets`
+    file: deploy/secrets/neo4j_auth
 
 services:
   postgres:
@@ -22,6 +24,36 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  neo4j:
+    image: docker.io/library/neo4j:5.26-community
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/neo4j_auth
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+    secrets: [neo4j_auth]
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    volumes: [neo4jdata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:7474 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Disposable graph for integration tests (fixed test-only password, separate port, no volume).
+  neo4j-test:
+    profiles: [test]
+    image: docker.io/library/neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/test-only-password
+      NEO4J_server_memory_heap_max__size: 512M
+    ports: ["127.0.0.1:57687:7687"]
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:7474 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
 
   # Disposable database for integration tests (no volume, fixed test-only password, separate port).
   postgres-test:
@@ -41,3 +73,4 @@ services:
 
 volumes:
   pgdata:
+  neo4jdata:

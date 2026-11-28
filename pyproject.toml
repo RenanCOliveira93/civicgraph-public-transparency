@@ -7,6 +7,7 @@ license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "httpx>=0.28",
+    "neo4j>=5.28",
     "psycopg[binary]>=3.2",
     "pydantic>=2.12",
     "pydantic-settings>=2.11",

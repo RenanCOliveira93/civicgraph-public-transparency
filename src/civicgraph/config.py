@@ -129,6 +129,23 @@ class EntityResolutionSettings(_Section):
         return self
 
 
+class Neo4jSettings(_Section):
+    uri: str = "bolt://localhost:7687"
+    user: str = "neo4j"
+    # Mounted from a secret file in deployed environments (CIVICGRAPH_GRAPH__NEO4J__PASSWORD_FILE).
+    password: SecretStr = SecretStr(f"{DEV_SECRET_MARKER}-neo4j-password")
+    database: str = "neo4j"
+
+
+class GraphSettings(_Section):
+    # "memory" builds the graph from the catalog on every process start (demo, CI, unit tests);
+    # "neo4j" queries the graph written by `civicgraph graph build`.
+    backend: Literal["memory", "neo4j"] = "memory"
+    # Rows per UNWIND batch when writing to Neo4j.
+    write_batch_size: int = Field(default=1000, ge=1, le=50_000)
+    neo4j: Neo4jSettings = Field(default_factory=Neo4jSettings)
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix=ENV_PREFIX,
@@ -147,6 +164,7 @@ class Settings(BaseSettings):
     connectors: ConnectorSettings = Field(default_factory=ConnectorSettings)
     quality: QualitySettings = Field(default_factory=QualitySettings)
     entity_resolution: EntityResolutionSettings = Field(default_factory=EntityResolutionSettings)
+    graph: GraphSettings = Field(default_factory=GraphSettings)
 
     @model_validator(mode="after")
     def _deployed_environments_are_hardened(self) -> Settings:
@@ -159,6 +177,8 @@ class Settings(BaseSettings):
             raise ConfigError(f"env={self.env}: logging.format must be 'json' for log shipping")
         if not self.database.url.get_secret_value().startswith("postgresql"):
             raise ConfigError(f"env={self.env}: database.url must point to PostgreSQL")
+        if self.graph.backend != "neo4j":
+            raise ConfigError(f"env={self.env}: graph.backend must be 'neo4j'")
         return self
 
     @classmethod

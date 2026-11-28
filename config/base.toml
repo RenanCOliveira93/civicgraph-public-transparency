@@ -38,3 +38,12 @@ auto_merge_threshold = 0.85
 review_threshold = 0.60
 name_similarity_threshold = 0.90
 company_name_warning_threshold = 0.60
+
+[graph]
+backend = "memory"
+write_batch_size = 1000
+
+[graph.neo4j]
+uri = "bolt://localhost:7687"
+user = "neo4j"
+database = "neo4j"

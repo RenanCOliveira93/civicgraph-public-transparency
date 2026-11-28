@@ -13,3 +13,4 @@ prove it. Status is `Accepted` unless marked otherwise; superseded ADRs stay in 
 | [0006](0006-quality-gates-and-quarantine.md) | Data-quality gates and quarantine | Accepted |
 | [0007](0007-prefect-thin-orchestration.md) | Prefect as a thin orchestration layer; polite, opt-in connectors | Accepted |
 | [0008](0008-explainable-entity-resolution.md) | Rule-based, explainable entity resolution with human overrides | Accepted |
+| [0009](0009-temporal-graph-and-whitelisted-queries.md) | Temporal property graph, whitelisted query templates, two interchangeable backends | Accepted |

@@ -53,8 +53,10 @@ def test_prod_accepts_real_secret_and_forces_json_logs(monkeypatch: pytest.Monke
     monkeypatch.setenv("CIVICGRAPH_ENV", "prod")
     monkeypatch.setenv("CIVICGRAPH_SECURITY__PII_HMAC_KEY", STRONG)
     monkeypatch.setenv("CIVICGRAPH_DATABASE__URL", "postgresql+psycopg://civic@db/civicgraph")
+    monkeypatch.setenv("CIVICGRAPH_GRAPH__NEO4J__PASSWORD", STRONG)
     settings = Settings()
     assert settings.logging.format == "json"
+    assert settings.graph.backend == "neo4j"
     monkeypatch.setenv("CIVICGRAPH_LOGGING__FORMAT", "text")
     with pytest.raises(ConfigError, match="json"):
         Settings()
@@ -91,6 +93,7 @@ def test_cli_config_show_redacts_secrets(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_prod_requires_postgresql(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CIVICGRAPH_ENV", "prod")
     monkeypatch.setenv("CIVICGRAPH_SECURITY__PII_HMAC_KEY", STRONG)
+    monkeypatch.setenv("CIVICGRAPH_GRAPH__NEO4J__PASSWORD", STRONG)
     with pytest.raises(ConfigError, match="PostgreSQL"):
         Settings()
 
@@ -98,3 +101,15 @@ def test_prod_requires_postgresql(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_list_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CIVICGRAPH_CONNECTORS__CAMARA_DEPUTADOS__DEPUTY_IDS", "[204554, 220593]")
     assert Settings().connectors.camara_deputados.deputy_ids == (204554, 220593)
+
+
+def test_prod_requires_neo4j_backend(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CIVICGRAPH_ENV", "prod")
+    monkeypatch.setenv("CIVICGRAPH_SECURITY__PII_HMAC_KEY", STRONG)
+    monkeypatch.setenv("CIVICGRAPH_DATABASE__URL", "postgresql+psycopg://civic@db/civicgraph")
+    with pytest.raises(ConfigError, match=r"graph\.neo4j\.password"):
+        Settings()
+    monkeypatch.setenv("CIVICGRAPH_GRAPH__NEO4J__PASSWORD", STRONG)
+    monkeypatch.setenv("CIVICGRAPH_GRAPH__BACKEND", "memory")
+    with pytest.raises(ConfigError, match=r"graph\.backend"):
+        Settings()

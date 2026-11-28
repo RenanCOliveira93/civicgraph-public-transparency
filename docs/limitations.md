@@ -48,3 +48,17 @@ introduced it and, when planned, the step expected to address it.
 - Company resolution trusts the CNPJ; a wrong CNPJ printed by a portal links a payment to the wrong company. The
   name-mismatch warning makes that visible but does not prevent it.
 - The review queue is regenerated on each run; decisions are recorded as overrides via CLI (API in step 7).
+
+## Temporal graph (step 4)
+- The graph is the **current** state with valid-time attributes; questions about what a portal published at an
+  earlier date must go to the catalog (`record_versions`), not the graph.
+- `graph build` is a full rebuild; there is no incremental update and no automatic trigger after ingestion/ER yet.
+  Between a new ingestion and the next build, Neo4j serves the previous build (its `GraphMeta.built_at` says when).
+- Edge confidence is the weakest entity-resolution link of its endpoints; it does not express uncertainty about the
+  source record itself (a wrong value published by the portal is reproduced faithfully).
+- Only nine question shapes exist. Anything else is answered as "not supported" rather than improvised.
+- `shortest_paths` enumerates all shortest paths in memory (capped at 20 000) and in Neo4j (`allShortestPaths`,
+  uncapped but bounded by `max_hops ≤ 6`); dense hubs could make this slow at national scale.
+- A shortest path is a documentary connection, not evidence of influence: a donor and a supplier being three hops
+  apart says nothing about intent. The answer layer (step 6) must say so.
+- Lookup is substring matching on folded names, no full-text index or fuzzy search.
