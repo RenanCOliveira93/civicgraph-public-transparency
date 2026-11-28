@@ -1,0 +1,3 @@
+# Jenkins agents. Machine-readable logs; services are started by the pipeline.
+[logging]
+format = "json"

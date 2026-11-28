@@ -1,0 +1,9 @@
+# Production. Secrets arrive through CIVICGRAPH_*_FILE (mounted secrets); startup fails on dev secrets.
+[logging]
+level = "INFO"
+format = "json"
+
+[paths]
+data_dir = "/var/lib/civicgraph"
+raw_dir = "/var/lib/civicgraph/raw"
+synthetic_dir = "/var/lib/civicgraph/synthetic"

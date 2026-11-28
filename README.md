@@ -1,1 +1,20 @@
-# civicgraph-public-transparency
+# CivicGraph — Public Transparency GraphRAG
+
+> Work in progress. This README grows with each development step; see [docs/adr](docs/adr) for decisions so far.
+
+CivicGraph links official public records (contracts, bids, payments, suppliers, public officials, campaign
+finance, legislative activity) into a temporal graph and answers questions with **citations, dates, graph paths
+and stated limitations**. It shows documented relations; it never asserts wrongdoing.
+
+## Development
+
+```bash
+make install        # uv sync
+make check          # lint, type check, unit tests, secret scan
+uv run civicgraph config show
+```
+
+Configuration: [docs/configuration.md](docs/configuration.md) · Known limitations: [docs/limitations.md](docs/limitations.md)
+
+## License
+GPL-3.0-or-later. Demonstration data is synthetic; see the data documentation for sources and licenses.

@@ -1,0 +1,11 @@
+# Shared defaults for every environment. Committed: NEVER put secrets here (loading fails if you do).
+# Each key is documented in docs/configuration.md.
+
+[logging]
+level = "INFO"
+format = "text"
+
+[paths]
+data_dir = "data"
+raw_dir = "data/raw"
+synthetic_dir = "data/synthetic"

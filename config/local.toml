@@ -1,0 +1,3 @@
+# Developer laptop. Services from docker-compose.yml on localhost.
+[logging]
+level = "DEBUG"

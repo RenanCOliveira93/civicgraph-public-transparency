@@ -1,0 +1,6 @@
+# pytest. Writes go to a throw-away directory; tests override paths with tmp_path when they write.
+[logging]
+level = "WARNING"
+
+[paths]
+raw_dir = ".pytest_raw"
