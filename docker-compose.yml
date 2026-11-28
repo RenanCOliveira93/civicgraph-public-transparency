@@ -1,0 +1,43 @@
+# CivicGraph local stack. Secrets come from deploy/secrets (run `make secrets` first).
+# Podman: export DOCKER_HOST=unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')
+
+name: civicgraph
+
+secrets:
+  postgres_password:
+    file: deploy/secrets/postgres_password
+
+services:
+  postgres:
+    image: docker.io/pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: civicgraph
+      POSTGRES_DB: civicgraph
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civicgraph -d civicgraph"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Disposable database for integration tests (no volume, fixed test-only password, separate port).
+  postgres-test:
+    profiles: [test]
+    image: docker.io/pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: civic_test
+      POSTGRES_PASSWORD: test-only-password
+      POSTGRES_DB: civicgraph_test
+    ports: ["127.0.0.1:55433:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic_test -d civicgraph_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

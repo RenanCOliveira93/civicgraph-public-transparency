@@ -77,6 +77,41 @@ class SecuritySettings(_Section):
     pii_hmac_key: SecretStr = SecretStr(f"{DEV_SECRET_MARKER}-pii-hmac-key-change-me")
 
 
+class DatabaseSettings(_Section):
+    # SQLAlchemy URL of the catalog. A secret because PostgreSQL URLs embed the password. The default is a local
+    # SQLite file so the demo runs without services; staging/prod must use PostgreSQL.
+    url: SecretStr = SecretStr("sqlite:///data/catalog.sqlite")
+    echo: bool = False
+
+
+class HttpSettings(_Section):
+    timeout_s: float = Field(default=30.0, gt=0)
+    max_retries: int = Field(default=4, ge=0, le=10)
+    backoff_base_s: float = Field(default=1.0, ge=0)
+    max_requests_per_s: float = Field(default=2.0, gt=0)
+    user_agent: str = "CivicGraph/0.1 (+https://github.com/RenanCOliveira93/civicgraph-public-transparency)"
+
+
+class CamaraConnectorSettings(_Section):
+    enabled: bool = False
+    base_url: str = "https://dadosabertos.camara.leg.br/api/v2"
+    deputy_ids: tuple[int, ...] = ()
+    years: tuple[int, ...] = ()
+    page_size: int = Field(default=100, ge=1, le=100)
+
+
+class ConnectorSettings(_Section):
+    synthetic_enabled: bool = True
+    camara_deputados: CamaraConnectorSettings = Field(default_factory=CamaraConnectorSettings)
+
+
+class QualitySettings(_Section):
+    max_invalid_rate: float = Field(default=0.02, ge=0, le=1)
+    max_duplicate_rate: float = Field(default=0.01, ge=0, le=1)
+    min_referential_integrity: float = Field(default=0.98, ge=0, le=1)
+    max_staleness_days: int = Field(default=45, ge=1)
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix=ENV_PREFIX,
@@ -90,6 +125,10 @@ class Settings(BaseSettings):
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
     paths: PathSettings = Field(default_factory=PathSettings)
     security: SecuritySettings = Field(default_factory=SecuritySettings)
+    database: DatabaseSettings = Field(default_factory=DatabaseSettings)
+    http: HttpSettings = Field(default_factory=HttpSettings)
+    connectors: ConnectorSettings = Field(default_factory=ConnectorSettings)
+    quality: QualitySettings = Field(default_factory=QualitySettings)
 
     @model_validator(mode="after")
     def _deployed_environments_are_hardened(self) -> Settings:
@@ -100,6 +139,8 @@ class Settings(BaseSettings):
             raise ConfigError(f"env={self.env}: development secrets still in use for {sorted(weak)}")
         if self.logging.format != "json":
             raise ConfigError(f"env={self.env}: logging.format must be 'json' for log shipping")
+        if not self.database.url.get_secret_value().startswith("postgresql"):
+            raise ConfigError(f"env={self.env}: database.url must point to PostgreSQL")
         return self
 
     @classmethod

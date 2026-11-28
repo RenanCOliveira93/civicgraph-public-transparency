@@ -40,11 +40,12 @@ JSON Schemas live in `contracts/schemas/` (regenerate with `uv run civicgraph co
 |-------------|---------|-------------|-------|
 | `municipality` | 1.0 | (source, external_id) | IBGE code, UF |
 | `public_agency` | 1.0 | idem | executive/secretariat/legislative/autarchy, parent agency |
-| `company` | 1.0 | idem | CNPJ (numeric or alphanumeric), partners (QSA) |
+| `company` | 2.0 | idem | CNPJ (numeric or alphanumeric); 2.0 moved partners out |
+| `partnership` | 1.0 | idem | company ← person (masked CPF) or company, role, since |
 | `public_servant` | 1.0 | idem | person (masked CPF), role, agency, appointment, validity |
-| `bid` | 1.0 | idem | participants, winner must be a participant |
-| `contract` | 1.0 | idem | supplier CNPJ, value ≥ 0 with 2 decimals, term ordering |
-| `expense` | 1.0 | idem | stage: empenho / liquidação / pagamento |
+| `bid` | 1.1 | idem | participants, winner must be a participant |
+| `contract` | 1.1 | idem | supplier CNPJ, value ≥ 0 with 2 decimals, term ordering |
+| `expense` | 1.1 | idem | stage: empenho / liquidação / pagamento; supplier name, requester |
 | `candidate` | 1.0 | idem | office, party, election year, elected |
 | `donation` | 1.0 | idem | donor person/company/party rules |
 | `proposal` | 1.0 | idem | authors, kind, status |

@@ -190,6 +190,19 @@
       "title": "Supplier Cnpj",
       "type": "string"
     },
+    "supplier_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Supplier name as printed by the source",
+      "title": "Supplier Name"
+    },
     "valid_from": {
       "format": "date",
       "title": "Valid From",
@@ -227,6 +240,6 @@
   ],
   "title": "ContractRecord",
   "type": "object",
-  "x-contract-version": "1.0",
+  "x-contract-version": "1.1",
   "x-record-type": "contract"
 }

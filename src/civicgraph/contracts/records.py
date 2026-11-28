@@ -65,24 +65,9 @@ class PublicAgencyRecord(SourceRecord):
     parent_external_id: str | None = None
 
 
-class CompanyPartner(StrictModel):
-    """Quadro de sócios e administradores (QSA) entry."""
-
-    person: PersonRef | None = None
-    company_cnpj: CNPJ | None = None
-    role: str
-    since: date | None = None
-
-    @model_validator(mode="after")
-    def _exactly_one_holder(self) -> CompanyPartner:
-        if (self.person is None) == (self.company_cnpj is None):
-            raise ValueError("a partner is either a person or a company")
-        return self
-
-
 class CompanyRecord(SourceRecord):
     RECORD_TYPE: ClassVar[str] = "company"
-    CONTRACT_VERSION: ClassVar[str] = "1.0"
+    CONTRACT_VERSION: ClassVar[str] = "2.0"  # 2.0: partners moved to PartnershipRecord (breaking)
 
     cnpj: CNPJ
     legal_name: str
@@ -90,7 +75,28 @@ class CompanyRecord(SourceRecord):
     opened_at: date | None = None
     status: str | None = None
     municipality_code: IbgeCode | None = None
-    partners: tuple[CompanyPartner, ...] = ()
+
+
+class PartnershipRecord(SourceRecord):
+    """One row of the partner registry (QSA): a person or company holding a stake/role in a company.
+
+    A separate record (not a list inside CompanyRecord) so that each relation carries its own provenance.
+    """
+
+    RECORD_TYPE: ClassVar[str] = "partnership"
+    CONTRACT_VERSION: ClassVar[str] = "1.0"
+
+    company_cnpj: CNPJ
+    partner_person: PersonRef | None = None
+    partner_cnpj: CNPJ | None = None
+    role: str
+    since: date | None = None
+
+    @model_validator(mode="after")
+    def _exactly_one_holder(self) -> PartnershipRecord:
+        if (self.partner_person is None) == (self.partner_cnpj is None):
+            raise ValueError("a partner is either a person or a company")
+        return self
 
 
 class PublicServantRecord(SourceRecord):
@@ -120,7 +126,7 @@ class BidStatus(StrEnum):
 
 class BidRecord(SourceRecord):
     RECORD_TYPE: ClassVar[str] = "bid"
-    CONTRACT_VERSION: ClassVar[str] = "1.0"
+    CONTRACT_VERSION: ClassVar[str] = "1.1"  # 1.1: participant_names (additive)
 
     number: str
     modality: str
@@ -130,6 +136,7 @@ class BidRecord(SourceRecord):
     status: BidStatus
     estimated_value: Money | None = None
     participant_cnpjs: tuple[CNPJ, ...] = ()
+    participant_names: dict[str, str] = Field(default_factory=dict, description="CNPJ -> name as printed")
     winner_cnpj: CNPJ | None = None
 
     @model_validator(mode="after")
@@ -143,11 +150,12 @@ class BidRecord(SourceRecord):
 
 class ContractRecord(SourceRecord):
     RECORD_TYPE: ClassVar[str] = "contract"
-    CONTRACT_VERSION: ClassVar[str] = "1.0"
+    CONTRACT_VERSION: ClassVar[str] = "1.1"  # 1.1: supplier_name (additive)
 
     number: str
     agency_external_id: str
     supplier_cnpj: CNPJ
+    supplier_name: str | None = Field(default=None, description="Supplier name as printed by the source")
     object_description: str
     value: Money
     signed_at: date
@@ -173,15 +181,19 @@ class ExpenseStage(StrEnum):
 
 class ExpenseRecord(SourceRecord):
     RECORD_TYPE: ClassVar[str] = "expense"
-    CONTRACT_VERSION: ClassVar[str] = "1.0"
+    CONTRACT_VERSION: ClassVar[str] = "1.1"  # 1.1: supplier_name (additive)
 
     stage: ExpenseStage
     agency_external_id: str
     supplier_cnpj: CNPJ
+    supplier_name: str | None = Field(default=None, description="Supplier name as printed by the source")
     amount: Money
     occurred_at: date
     description: str
     contract_external_id: str | None = None
+    requester_external_id: str | None = Field(
+        default=None, description="Public servant who incurred the expense (e.g. the deputy in CEAP)"
+    )
     commitment_external_id: str | None = Field(default=None, description="Empenho this liquidation/payment settles")
 
 
@@ -261,6 +273,7 @@ ALL_RECORD_TYPES: tuple[type[SourceRecord], ...] = (
     MunicipalityRecord,
     PublicAgencyRecord,
     CompanyRecord,
+    PartnershipRecord,
     PublicServantRecord,
     BidRecord,
     ContractRecord,

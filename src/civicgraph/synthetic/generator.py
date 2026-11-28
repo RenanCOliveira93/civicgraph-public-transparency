@@ -726,7 +726,8 @@ def render_municipal(world: World, snapshot: date) -> dict[str, bytes]:
     ).encode()
 
     expense_rows = []
-    for idx, ex in enumerate(e for e in world.expenses if e["data"] <= end):
+    for ex in (e for e in world.expenses if e["data"] <= end):
+        idx = int(ex["id"][2:])  # style keyed to the record, so it is stable across snapshots
         ct = ex["contrato"]
         supplier: Company = ct["fornecedor"]
         cnpj = format_cnpj(supplier.cnpj) if idx % 4 else supplier.cnpj

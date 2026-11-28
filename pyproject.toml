@@ -6,8 +6,11 @@ readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.28",
+    "psycopg[binary]>=3.2",
     "pydantic>=2.12",
     "pydantic-settings>=2.11",
+    "sqlalchemy>=2.0",
     "typer>=0.20",
 ]
 
@@ -27,6 +30,9 @@ dev = [
     "pytest>=8.4",
     "pytest-cov>=7.0",
     "ruff>=0.14",
+]
+orchestration = [
+    "prefect>=3.4",
 ]
 
 [tool.pytest.ini_options]
@@ -56,3 +62,6 @@ strict = true
 mypy_path = "src"
 packages = ["civicgraph"]
 plugins = ["pydantic.mypy"]
+
+[tool.uv]
+default-groups = ["dev", "orchestration"]

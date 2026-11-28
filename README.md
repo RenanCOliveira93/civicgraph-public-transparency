@@ -12,6 +12,9 @@ and stated limitations**. It shows documented relations; it never asserts wrongd
 make install        # uv sync
 make check          # lint, type check, unit tests, secret scan
 uv run civicgraph config show
+make demo-ingest    # ingest the synthetic sources into a local SQLite catalog
+uv run civicgraph ingest status
+make test-integration  # same scenario on PostgreSQL (needs Docker or Podman)
 ```
 
 Data: [docs/data-catalog.md](docs/data-catalog.md) · Synthetic demo: [data/synthetic/README.md](data/synthetic/README.md)

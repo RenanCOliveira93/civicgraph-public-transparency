@@ -163,12 +163,38 @@
     "provenance": {
       "$ref": "#/$defs/Provenance"
     },
+    "requester_external_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Public servant who incurred the expense (e.g. the deputy in CEAP)",
+      "title": "Requester External Id"
+    },
     "stage": {
       "$ref": "#/$defs/ExpenseStage"
     },
     "supplier_cnpj": {
       "title": "Supplier Cnpj",
       "type": "string"
+    },
+    "supplier_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Supplier name as printed by the source",
+      "title": "Supplier Name"
     }
   },
   "required": [
@@ -183,6 +209,6 @@
   ],
   "title": "ExpenseRecord",
   "type": "object",
-  "x-contract-version": "1.0",
+  "x-contract-version": "1.1",
   "x-record-type": "expense"
 }

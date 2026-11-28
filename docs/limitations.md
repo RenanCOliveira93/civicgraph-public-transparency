@@ -21,3 +21,17 @@ introduced it and, when planned, the step expected to address it.
   historical data and is not generated.
 - Contract versions are enforced by a schema-diff test, not by a schema registry; consumers outside this
   repository are not notified of changes.
+
+## Ingestion (step 2)
+- Catalog schema is created with `create_all` plus a version row; there are no migrations yet (Alembic is the
+  planned path before any production deployment).
+- Backfill is not atomic across cursors; an interrupted backfill leaves the source partially rebuilt until re-run.
+- Withdrawal detection only works for full-snapshot sources. For the Câmara connector a reimbursement deleted by the
+  publisher stays current in the catalog.
+- The raw store is local disk. No replication, no object lock; S3/MinIO is an interface swap, not implemented.
+- Referential checks run inside one source only; cross-source coverage is measured in entity resolution.
+- The Câmara connector was tested against recorded/mocked responses only in CI; field names follow the public API
+  documentation and may change.
+- The partner registry has no row id; partnership external ids are derived from company + document + name + role,
+  so a renamed partner appears as a new record instead of a new version.
+- Rate limiting is per process; two concurrent workers double the request rate.

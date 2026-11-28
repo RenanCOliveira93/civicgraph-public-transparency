@@ -4,3 +4,7 @@ level = "WARNING"
 
 [paths]
 raw_dir = ".pytest_raw"
+
+[http]
+backoff_base_s = 0.0
+max_requests_per_s = 1000.0

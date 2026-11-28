@@ -7,3 +7,6 @@ format = "json"
 data_dir = "/var/lib/civicgraph"
 raw_dir = "/var/lib/civicgraph/raw"
 synthetic_dir = "/var/lib/civicgraph/synthetic"
+
+[connectors]
+synthetic_enabled = false

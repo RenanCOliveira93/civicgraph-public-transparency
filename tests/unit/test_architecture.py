@@ -17,8 +17,8 @@ EXTRA_ALLOWED: dict[str, set[str]] = {
     "catalog": {"config", "contracts", "observability"},
     "observability": {"config"},
     "synthetic": {"contracts"},
-    "evaluation": set(PIPELINE) - {"api"},
-    "flows": set(PIPELINE) - {"api"} | {"evaluation"},
+    "evaluation": set(PIPELINE) - {"api"} | SHARED,
+    "flows": set(PIPELINE) - {"api"} | {"evaluation"} | SHARED,
 }
 
 

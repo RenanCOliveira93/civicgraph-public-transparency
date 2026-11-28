@@ -12,10 +12,10 @@ from civicgraph.contracts.records import (
     ALL_RECORD_TYPES,
     BidRecord,
     BidStatus,
-    CompanyPartner,
     ContractRecord,
     DonationRecord,
     DonorKind,
+    PartnershipRecord,
     PersonRef,
 )
 from civicgraph.contracts.schema_export import render, schema_for
@@ -151,10 +151,11 @@ def test_donation_donor_identity_rules() -> None:
 
 
 def test_partner_is_person_xor_company() -> None:
+    base = {"external_id": "q1", "provenance": make_provenance(), "company_cnpj": make_cnpj(), "role": "Sócio"}
     with pytest.raises(ValidationError, match="either"):
-        CompanyPartner(role="Sócio")
+        PartnershipRecord(**base)  # type: ignore[arg-type]
     with pytest.raises(ValidationError, match="either"):
-        CompanyPartner(role="Sócio", person=PersonRef(name="A B"), company_cnpj=make_cnpj())
+        PartnershipRecord(**base, partner_person=PersonRef(name="A B"), partner_cnpj=make_cnpj())  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize("record_type", ALL_RECORD_TYPES, ids=lambda t: t.RECORD_TYPE)

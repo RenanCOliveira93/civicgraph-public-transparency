@@ -33,3 +33,46 @@ Inspect the effective values (secrets redacted) with `uv run civicgraph config s
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `CIVICGRAPH_SECURITY__PII_HMAC_KEY` / `..._FILE` | `dev-only-…` | Key for HMAC-SHA256 digests of personal identifiers (CPF). Lets entity resolution compare people without storing the identifier. Rotating it invalidates stored digests: re-run normalization and resolution. Rejected in staging/prod while it contains `dev-only`. |
+
+## `[database]`
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `CIVICGRAPH_DATABASE__URL` / `..._FILE` (secret) | `sqlite:///data/catalog.sqlite` | SQLAlchemy URL of the catalog. Secret because PostgreSQL URLs carry the password. Local demo uses SQLite; `staging`/`prod` must use `postgresql+psycopg://…` (startup fails otherwise). |
+| `echo` / `CIVICGRAPH_DATABASE__ECHO` | `false` | Log every SQL statement (debugging only). |
+
+## `[http]` (all HTTP connectors)
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `timeout_s` / `CIVICGRAPH_HTTP__TIMEOUT_S` | `30.0` | Per-request timeout. |
+| `max_retries` / `CIVICGRAPH_HTTP__MAX_RETRIES` | `4` | Retries for 429, 5xx and transport errors (other 4xx fail immediately). |
+| `backoff_base_s` / `CIVICGRAPH_HTTP__BACKOFF_BASE_S` | `1.0` (`0` in test) | Exponential backoff base: `base * 2^attempt` + up to 50 % jitter. `Retry-After` wins when present (capped at 300 s). |
+| `max_requests_per_s` / `CIVICGRAPH_HTTP__MAX_REQUESTS_PER_S` | `2.0` | Client-side rate limit per process. Keep it low: these are public services. |
+| `user_agent` / `CIVICGRAPH_HTTP__USER_AGENT` | `CivicGraph/0.1 (+repo URL)` | Identifies the client to publishers. |
+
+## `[connectors]`
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `synthetic_enabled` / `CIVICGRAPH_CONNECTORS__SYNTHETIC_ENABLED` | `true` (`false` in staging/prod) | Include the four synthetic Nova Aurélia sources in `ingest run` / the flow. |
+| `camara_deputados.enabled` / `CIVICGRAPH_CONNECTORS__CAMARA_DEPUTADOS__ENABLED` | `false` | Opt-in real connector (Câmara dos Deputados open data, CEAP expenses). |
+| `camara_deputados.base_url` | `https://dadosabertos.camara.leg.br/api/v2` | API base URL. |
+| `camara_deputados.deputy_ids` / `..._DEPUTY_IDS` | `[]` | Explicit deputy ids to ingest (JSON list in env vars, e.g. `[204554]`). Required when enabled. |
+| `camara_deputados.years` / `..._YEARS` | `[]` | Years of CEAP expenses; one cursor per month up to the current month. Required when enabled. |
+| `camara_deputados.page_size` | `100` | Items per page (API maximum 100). |
+
+## `[quality]` (see ADR-0006)
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `max_invalid_rate` / `CIVICGRAPH_QUALITY__MAX_INVALID_RATE` | `0.02` | Error if quarantined-invalid / total rows of a record type exceeds it. Blocks the run. |
+| `max_duplicate_rate` / `..._MAX_DUPLICATE_RATE` | `0.01` | Warning threshold for exact duplicates inside a cursor. |
+| `min_referential_integrity` / `..._MIN_REFERENTIAL_INTEGRITY` | `0.98` | Error if fewer references resolve inside the source (expense→contract, contract→bid, …). |
+| `max_staleness_days` / `..._MAX_STALENESS_DAYS` | `45` | Warning if the newest business date is older than this at retrieval (spending/procurement only). |
+
+## Test-only
+
+| Variable | Description |
+|----------|-------------|
+| `PYTEST_POSTGRES_URL` | PostgreSQL URL for `pytest -m integration`; set by `make test-integration`. Outside the `CIVICGRAPH_` prefix on purpose. |

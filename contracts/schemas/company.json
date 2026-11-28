@@ -1,98 +1,5 @@
 {
   "$defs": {
-    "CompanyPartner": {
-      "additionalProperties": false,
-      "description": "Quadro de sócios e administradores (QSA) entry.",
-      "properties": {
-        "company_cnpj": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Company Cnpj"
-        },
-        "person": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/PersonRef"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "role": {
-          "title": "Role",
-          "type": "string"
-        },
-        "since": {
-          "anyOf": [
-            {
-              "format": "date",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Since"
-        }
-      },
-      "required": [
-        "role"
-      ],
-      "title": "CompanyPartner",
-      "type": "object"
-    },
-    "PersonRef": {
-      "additionalProperties": false,
-      "description": "A person as named by a source. Never a full CPF.",
-      "properties": {
-        "cpf_digest": {
-          "anyOf": [
-            {
-              "description": "HMAC-SHA256 of a full CPF",
-              "pattern": "^[0-9a-f]{64}$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Cpf Digest"
-        },
-        "cpf_masked": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Cpf Masked"
-        },
-        "name": {
-          "minLength": 2,
-          "title": "Name",
-          "type": "string"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "title": "PersonRef",
-      "type": "object"
-    },
     "Provenance": {
       "additionalProperties": false,
       "description": "Where a record came from. Every fact and relation in the graph carries one or more of these.",
@@ -228,14 +135,6 @@
       "default": null,
       "title": "Opened At"
     },
-    "partners": {
-      "default": [],
-      "items": {
-        "$ref": "#/$defs/CompanyPartner"
-      },
-      "title": "Partners",
-      "type": "array"
-    },
     "provenance": {
       "$ref": "#/$defs/Provenance"
     },
@@ -272,6 +171,6 @@
   ],
   "title": "CompanyRecord",
   "type": "object",
-  "x-contract-version": "1.0",
+  "x-contract-version": "2.0",
   "x-record-type": "company"
 }
