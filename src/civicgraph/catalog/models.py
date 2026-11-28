@@ -147,3 +147,90 @@ class QualityResult(Base):
     observed: Mapped[float] = mapped_column(Float)
     threshold: Mapped[float] = mapped_column(Float)
     details: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+# --------------------------------------------------------------------------------------------------
+# Entity resolution (ADR-0008). Recomputed per ER run; overrides and redirects persist across runs.
+# --------------------------------------------------------------------------------------------------
+
+
+class ErRun(Base):
+    __tablename__ = "er_runs"
+
+    run_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    started_at: Mapped[datetime]
+    finished_at: Mapped[datetime | None]
+    status: Mapped[str] = mapped_column(String(16))
+    sources: Mapped[dict[str, Any]] = mapped_column(default=dict)  # source_id -> ingestion run used
+    stats: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+class Entity(Base):
+    __tablename__ = "entities"
+
+    entity_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    entity_type: Mapped[str] = mapped_column(String(16), index=True)
+    canonical_name: Mapped[str] = mapped_column(String(512))
+    confidence: Mapped[float] = mapped_column(Float)  # weakest link of the cluster
+    attributes: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    er_run_id: Mapped[str] = mapped_column(ForeignKey("er_runs.run_id"))
+
+
+class EntityMention(Base):
+    """Why a source mention belongs to an entity: rule, confidence and the evidence that matched."""
+
+    __tablename__ = "entity_mentions"
+
+    mention_id: Mapped[str] = mapped_column(String(256), primary_key=True)
+    entity_id: Mapped[str] = mapped_column(ForeignKey("entities.entity_id"), index=True)
+    entity_type: Mapped[str] = mapped_column(String(16))
+    source_id: Mapped[str] = mapped_column(String(64))
+    record_type: Mapped[str] = mapped_column(String(32))
+    external_id: Mapped[str] = mapped_column(String(128))
+    role: Mapped[str] = mapped_column(String(32))
+    name_as_published: Mapped[str] = mapped_column(String(512))
+    rule: Mapped[str] = mapped_column(String(48))
+    confidence: Mapped[float] = mapped_column(Float)
+    matched_mention_id: Mapped[str | None] = mapped_column(String(256))
+    evidence: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    er_run_id: Mapped[str] = mapped_column(ForeignKey("er_runs.run_id"))
+
+
+class ReviewItem(Base):
+    """A candidate link below the auto-merge threshold, or an ambiguous name. Resolved by creating an override."""
+
+    __tablename__ = "er_review_queue"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    er_run_id: Mapped[str] = mapped_column(ForeignKey("er_runs.run_id"))
+    mention_id: Mapped[str] = mapped_column(String(256))
+    candidate_entity_ids: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    rule: Mapped[str] = mapped_column(String(48))
+    confidence: Mapped[float] = mapped_column(Float)
+    reason: Mapped[str] = mapped_column(Text)
+
+
+class IdentityOverride(Base):
+    """Human decision. ``must_link`` joins two mentions; ``cannot_link`` keeps them apart. Wins over every rule."""
+
+    __tablename__ = "identity_overrides"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(16))  # must_link | cannot_link
+    mention_a: Mapped[str] = mapped_column(String(256))
+    mention_b: Mapped[str] = mapped_column(String(256))
+    author: Mapped[str] = mapped_column(String(128))
+    reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime]
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class EntityRedirect(Base):
+    """Keeps old entity ids resolvable after clusters merge or split."""
+
+    __tablename__ = "entity_redirects"
+
+    old_entity_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    new_entity_id: Mapped[str] = mapped_column(String(64))
+    er_run_id: Mapped[str] = mapped_column(ForeignKey("er_runs.run_id"))
+    reason: Mapped[str] = mapped_column(String(64))

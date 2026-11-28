@@ -71,6 +71,15 @@ Inspect the effective values (secrets redacted) with `uv run civicgraph config s
 | `min_referential_integrity` / `..._MIN_REFERENTIAL_INTEGRITY` | `0.98` | Error if fewer references resolve inside the source (expense→contract, contract→bid, …). |
 | `max_staleness_days` / `..._MAX_STALENESS_DAYS` | `45` | Warning if the newest business date is older than this at retrieval (spending/procurement only). |
 
+## `[entity_resolution]` (see ADR-0008)
+
+| Key / variable | Default | Description |
+|----------------|---------|-------------|
+| `auto_merge_threshold` / `CIVICGRAPH_ENTITY_RESOLUTION__AUTO_MERGE_THRESHOLD` | `0.85` | Links at or above this confidence merge automatically. Raising it above 0.88 disables role-context linking; above 0.90 also disables typo-tolerant mask matching. |
+| `review_threshold` / `..._REVIEW_THRESHOLD` | `0.60` | Candidate links between this and the auto threshold go to the review queue. Must not exceed `auto_merge_threshold`. |
+| `name_similarity_threshold` / `..._NAME_SIMILARITY_THRESHOLD` | `0.90` | Token-sort similarity two names sharing a masked CPF need to be considered the same person; below it the pair becomes a cannot-link (mask collision). |
+| `company_name_warning_threshold` / `..._COMPANY_NAME_WARNING_THRESHOLD` | `0.60` | A CNPJ match whose printed name is less similar than this to the registry name gets a `warning` in its evidence. |
+
 ## Test-only
 
 | Variable | Description |

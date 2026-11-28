@@ -112,6 +112,23 @@ class QualitySettings(_Section):
     max_staleness_days: int = Field(default=45, ge=1)
 
 
+class EntityResolutionSettings(_Section):
+    # Links at or above this confidence merge clusters automatically.
+    auto_merge_threshold: float = Field(default=0.85, ge=0, le=1)
+    # Links in [review_threshold, auto_merge_threshold) go to the review queue instead.
+    review_threshold: float = Field(default=0.60, ge=0, le=1)
+    # Minimum token-sort similarity for two names sharing a masked CPF to be treated as the same person.
+    name_similarity_threshold: float = Field(default=0.90, ge=0, le=1)
+    # Below this, a CNPJ match whose printed name differs from the registry name is flagged (not unlinked).
+    company_name_warning_threshold: float = Field(default=0.60, ge=0, le=1)
+
+    @model_validator(mode="after")
+    def _ordered(self) -> EntityResolutionSettings:
+        if self.review_threshold > self.auto_merge_threshold:
+            raise ValueError("review_threshold must not exceed auto_merge_threshold")
+        return self
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix=ENV_PREFIX,
@@ -129,6 +146,7 @@ class Settings(BaseSettings):
     http: HttpSettings = Field(default_factory=HttpSettings)
     connectors: ConnectorSettings = Field(default_factory=ConnectorSettings)
     quality: QualitySettings = Field(default_factory=QualitySettings)
+    entity_resolution: EntityResolutionSettings = Field(default_factory=EntityResolutionSettings)
 
     @model_validator(mode="after")
     def _deployed_environments_are_hardened(self) -> Settings:

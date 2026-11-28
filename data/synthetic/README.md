@@ -46,3 +46,9 @@ These are test patterns for retrieval and entity resolution. They are **not** fi
 | S7 | Contract `CT-2025-002` changes value between snapshots (amendment); payment `OB999998` exists only in the first snapshot. | Versioning, change detection, withdrawn records. |
 | S8 | `despesas.csv` has one exact duplicate row and one row (`NE999999`) whose CNPJ has wrong check digits. | Deduplication and quarantine. |
 | S9 | A bid with no winner (`Deserta`/`Cancelada`). | Bids without contracts. |
+| S10 | A different person (Ana Beatriz Coutinho, campaign donor) shares Ricardo's six visible CPF digits. | Mask collisions must **not** be merged. |
+| S11 | The company registry misspells Patrícia's surname (`ARANTE`). | Same mask + similar name links with lower confidence (0.90). |
+| S12 | Party directorates donate with their own CNPJ. | Parties are not companies. |
+
+`_ground_truth/people.csv` lists every fictional person (key, name, visible CPF digits). It is the oracle for
+entity-resolution metrics and is never read by the pipeline.

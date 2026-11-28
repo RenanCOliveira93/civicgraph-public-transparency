@@ -10,6 +10,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "pydantic>=2.12",
     "pydantic-settings>=2.11",
+    "rapidfuzz>=3.10",
     "sqlalchemy>=2.0",
     "typer>=0.20",
 ]

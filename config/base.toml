@@ -32,3 +32,9 @@ max_invalid_rate = 0.02
 max_duplicate_rate = 0.01
 min_referential_integrity = 0.98
 max_staleness_days = 45
+
+[entity_resolution]
+auto_merge_threshold = 0.85
+review_threshold = 0.60
+name_similarity_threshold = 0.90
+company_name_warning_threshold = 0.60

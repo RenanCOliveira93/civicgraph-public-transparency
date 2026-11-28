@@ -233,6 +233,9 @@ def build_world(seed: int = SEED) -> World:
     ricardo = b.person("ricardo", "Ricardo Menezes Lobo", "481226")
     patricia = b.person("patricia", "Patrícia Nunes Arantes", "159372")
     alfa_partner = b.person("alfa_partner", "Fernanda Lacerda Toledo", "820457")
+    # Mask collision: a different person whose six visible CPF digits equal Ricardo's. Must not be merged.
+    mask_twin = Person("mask_twin", "Ana Beatriz Coutinho", ricardo.cpf_mid)
+    b.people[mask_twin.key] = mask_twin
 
     # --- Companies ------------------------------------------------------------------------------
     def company(key: str, legal: str, trade: str, sector: str, partners: Iterable[Person]) -> Company:
@@ -370,6 +373,7 @@ def build_world(seed: int = SEED) -> World:
     donation(cand_council[0], patricia, Decimal("8000.00"), date(2024, 9, 18))
     donation(cand_council[2], alfa_partner, Decimal("2500.00"), date(2024, 9, 25))
     donation(cand_council[4], jc_donor, Decimal("1200.00"), date(2024, 9, 2))  # homonym, NOT the servant
+    donation(cand_council[11], mask_twin, Decimal("700.00"), date(2024, 9, 12))  # same mask as Ricardo
     for cand in candidates:
         donation(cand, None, money(rng, 5000, 60000), campaign_day())  # party fund transfer
         for _ in range(rng.randint(1, 4)):
@@ -773,6 +777,16 @@ def render_municipal(world: World, snapshot: date) -> dict[str, bytes]:
     return files
 
 
+# Planted typo: the registry misspells one partner's surname (same masked CPF).
+REGISTRY_TYPOS = {"patricia": "PATRICIA NUNES ARANTE"}
+
+
+def render_ground_truth(world: World) -> dict[str, bytes]:
+    """Evaluation oracle: who is who. Used only by entity-resolution metrics, never by the pipeline."""
+    rows = [[p.key, p.name, p.cpf_mid] for p in sorted(world.people.values(), key=lambda p: p.key)]
+    return {"people.csv": _csv(rows, ["person_key", "name", "cpf_mask_digits"]).encode()}
+
+
 def render_company_registry(world: World) -> dict[str, bytes]:
     companies = list(world.companies.values())
     rows = [
@@ -787,7 +801,7 @@ def render_company_registry(world: World) -> dict[str, bytes]:
         for c in companies
     ]
     partner_rows = [
-        [c.cnpj, person.name.upper(), person.cpf_plain, role, since.strftime("%Y%m%d")]
+        [c.cnpj, REGISTRY_TYPOS.get(person.key, person.name.upper()), person.cpf_plain, role, since.strftime("%Y%m%d")]
         for c in companies
         if c.branch == "0001"
         for person, role, since in c.partners
@@ -931,4 +945,9 @@ def generate(out_dir: Path, seed: int = SEED) -> list[Path]:
                 path = target / name
                 path.write_bytes(payload)
                 written.append(path)
+    truth_dir = out_dir / "_ground_truth"
+    truth_dir.mkdir(parents=True, exist_ok=True)
+    for name, payload in render_ground_truth(world).items():
+        (truth_dir / name).write_bytes(payload)
+        written.append(truth_dir / name)
     return sorted(written)

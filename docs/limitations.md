@@ -35,3 +35,16 @@ introduced it and, when planned, the step expected to address it.
 - The partner registry has no row id; partnership external ids are derived from company + document + name + role,
   so a renamed partner appears as a new record instead of a new version.
 - Rate limiting is per process; two concurrent workers double the request rate.
+
+## Entity resolution (step 3)
+- Metrics are measured on synthetic data whose traps we designed (precision 1.0 / recall 1.0 there). They do not
+  predict real-data performance; real portals will produce more name-only mentions and lower recall.
+- Name-only mentions without role context are never merged; an unknown signatory appearing on ten contracts
+  becomes ten single-mention entities until a human links them.
+- Role context covers signatories (servant of the signing agency on the date) and council authors/voters
+  (councillor in term). Other contexts (e.g. donor ↔ partner by address) are not used, by design (no address data).
+- Masks are compared exactly; a source that masks different digits (e.g. first three) would never link.
+- Full recomputation each run; concurrent ER runs are not coordinated.
+- Company resolution trusts the CNPJ; a wrong CNPJ printed by a portal links a payment to the wrong company. The
+  name-mismatch warning makes that visible but does not prevent it.
+- The review queue is regenerated on each run; decisions are recorded as overrides via CLI (API in step 7).

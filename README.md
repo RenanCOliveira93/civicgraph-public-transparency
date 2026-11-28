@@ -14,6 +14,8 @@ make check          # lint, type check, unit tests, secret scan
 uv run civicgraph config show
 make demo-ingest    # ingest the synthetic sources into a local SQLite catalog
 uv run civicgraph ingest status
+uv run civicgraph er run            # resolve people/companies with explainable rules
+uv run civicgraph er evaluate       # pairwise precision/recall vs. synthetic ground truth
 make test-integration  # same scenario on PostgreSQL (needs Docker or Podman)
 ```
 

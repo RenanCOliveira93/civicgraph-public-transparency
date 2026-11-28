@@ -11,9 +11,19 @@ from sqlalchemy import func, select
 
 from civicgraph import __version__
 from civicgraph.catalog.db import init_schema, make_engine
-from civicgraph.catalog.models import Checkpoint, IngestionRun, RecordVersion
+from civicgraph.catalog.models import (
+    Checkpoint,
+    Entity,
+    EntityMention,
+    EntityRedirect,
+    ErRun,
+    IngestionRun,
+    RecordVersion,
+)
 from civicgraph.config import get_settings
 from civicgraph.contracts.schema_export import SCHEMA_DIR, export_schemas
+from civicgraph.entity_resolution.service import EntityResolutionService
+from civicgraph.evaluation.er_metrics import evaluate, load_truth
 from civicgraph.flows.factory import build_connector, build_parser, build_raw_store, build_sessions, enabled_sources
 from civicgraph.flows.ingestion import IngestionService
 from civicgraph.observability.logging import configure_logging
@@ -32,6 +42,8 @@ ingest_app = typer.Typer(no_args_is_help=True, help="Ingestion (connectors -> ra
 app.add_typer(ingest_app, name="ingest")
 flows_app = typer.Typer(no_args_is_help=True, help="Prefect flows.")
 app.add_typer(flows_app, name="flows")
+er_app = typer.Typer(no_args_is_help=True, help="Entity resolution.")
+app.add_typer(er_app, name="er")
 
 
 @app.command()
@@ -148,6 +160,85 @@ def flows_serve(cron: str = typer.Option("0 4 * * *", help="Schedule for increme
     from civicgraph.flows.prefect_flows import ingestion_flow  # noqa: PLC0415
 
     ingestion_flow.serve(name="civicgraph-incremental", cron=cron, parameters={"mode": "incremental"})
+
+
+@er_app.command("run")
+def er_run() -> None:
+    """Resolve entities from the current records of every source whose latest ingestion succeeded."""
+    settings = get_settings()
+    result = EntityResolutionService(settings, build_sessions(settings)).run()
+    with build_sessions(settings)() as session:
+        stats = session.get(ErRun, result.run_id)
+        typer.echo(json.dumps({"er_run_id": result.run_id, **(stats.stats if stats else {})}, indent=2))
+
+
+@er_app.command("evaluate")
+def er_evaluate(truth: Path | None = typer.Option(None, help="Ground-truth people.csv")) -> None:
+    """Pairwise precision/recall, false merges and false splits against the synthetic ground truth."""
+    settings = get_settings()
+    truth_path = truth or settings.paths.synthetic_dir / "_ground_truth" / "people.csv"
+    result = EntityResolutionService(settings, build_sessions(settings)).run()
+    metrics = evaluate(result.mentions, result.resolution.assignment, load_truth(truth_path))
+    typer.echo(json.dumps(metrics.as_dict(), indent=2))
+    for a, b in metrics.false_merges[:10]:
+        typer.echo(f"false merge: {a} <-> {b}")
+    for a, b in metrics.false_splits[:10]:
+        typer.echo(f"false split: {a} <-> {b}")
+
+
+@er_app.command("override")
+def er_override(
+    kind: str = typer.Argument(..., help="must_link | cannot_link"),
+    mention_a: str = typer.Argument(...),
+    mention_b: str = typer.Argument(...),
+    reason: str = typer.Option(..., help="Why (kept in the audit trail)"),
+    author: str = typer.Option("cli", help="Who decided"),
+) -> None:
+    """Record a human identity decision; it wins over every rule on the next `er run`."""
+    settings = get_settings()
+    override_id = EntityResolutionService(settings, build_sessions(settings)).add_override(
+        kind, mention_a, mention_b, author, reason
+    )
+    typer.echo(f"override {override_id} recorded; run `civicgraph er run` to apply")
+
+
+@er_app.command("explain")
+def er_explain(entity_id: str) -> None:
+    """Show every mention of an entity with the rule, confidence and evidence that put it there."""
+    settings = get_settings()
+    with build_sessions(settings)() as session:
+        redirect = session.get(EntityRedirect, entity_id)
+        if redirect is not None:
+            typer.echo(f"{entity_id} was merged into {redirect.new_entity_id}")
+            entity_id = redirect.new_entity_id
+        entity = session.get(Entity, entity_id)
+        if entity is None:
+            raise typer.BadParameter(f"unknown entity {entity_id}")
+        mentions = session.scalars(select(EntityMention).where(EntityMention.entity_id == entity_id)).all()
+        typer.echo(
+            json.dumps(
+                {
+                    "entity_id": entity.entity_id,
+                    "type": entity.entity_type,
+                    "name": entity.canonical_name,
+                    "confidence": entity.confidence,
+                    "attributes": entity.attributes,
+                    "mentions": [
+                        {
+                            "mention_id": m.mention_id,
+                            "name": m.name_as_published,
+                            "rule": m.rule,
+                            "confidence": m.confidence,
+                            "matched": m.matched_mention_id,
+                            "evidence": m.evidence,
+                        }
+                        for m in mentions
+                    ],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
 
 
 if __name__ == "__main__":
